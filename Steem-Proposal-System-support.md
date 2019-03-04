@@ -128,9 +128,79 @@ optional arguments:
 
 ## Usage in python scripts ##
 ### Create new proposal ###
-### Update proposal votes ###
-### Remove proposal ###
-### Find proposals ###
-### List proposals ###
-### List voter proposals ###
+```python
+ def create_proposal(self, creator, receiver, start_date, end_date, daily_pay, subject, url):
+        """ Create new proposal in Steem Proposal System
+            :param str creator: Proposal creator
+            :param str receiver: Receiver of the funds
+            :param str start_date: Stating date of proposal
+            :param str end_date: Ending date for the proposal
+            :param str daily_pay: Amount of assets to be paid daily
+            :param str subject: Short description of the proposal
+            :param str url: Url with long description of the proposal
+        """
+```
 
+### Update proposal votes ###
+```python
+def update_proposal_votes(self, voter, proposal_ids, approve):
+        """ Allows for voting for selected proposals
+            :param str voter: Voter account name
+            :param list proposal_ids: List with proposal ids. Voter will vote
+                for proposals given in this list
+            :param bool approve: If set to true proposals will be approved
+        """
+```
+
+### Remove proposal ###
+```python
+def remove_proposal(self, proposal_owner, proposal_ids):
+        """ Allows to remove given proposals by proposal creator
+            :param str proposal_owner: Proposal owner/creator account
+            :param list proposal_ids: Ids of the proposal to be removed
+        """
+```
+
+### Find proposals ###
+```python
+def find_proposals(self, id_set):
+        """ Find proposals with given ids
+            :param list id_set: List of the proposal ids to be found
+        """
+```
+
+### List proposals ###
+```python
+def list_proposals(self, start, order_by, order_direction, limit, active):
+        """ Query for proposals with search criteria
+            :param str start: Starting value for search. This option is coupled
+                with order_by option. If you select by_creator in order_by
+                start have to be an account name
+            :param str order_by: Results will be ordered with respect to given
+                field name. Allowed: by_creator, by_start_date, by_end_date, 
+                by_number_of_votes
+            :param str order_direction: Results will be ordered descending or
+                ascending depending on this option. Allowed:
+                direction_ascending, direction_descending
+            :param int limit: Limit results to this value
+            :param int active: Results will be filtered according to the active
+                status. 0 - inactive, 1 - active, -1 - all
+        """
+```
+
+### List voter proposals ###
+```python
+def list_voter_proposals(self, voter, order_by, order_direction, limit, active):
+        """ Query for proposals voted by given voter
+            :param str voter: Voter account name
+            :param str order_by: Results will be ordered with respect to given
+                field name. Allowed: by_creator, by_start_date, by_end_date, 
+                by_number_of_votes
+            :param str order_direction: Results will be ordered descending or
+                ascending depending on this option. Allowed:
+                direction_ascending, direction_descending
+            :param int limit: Limit results to this value
+            :param int active: Results will be filtered according to the active
+                status. 0 - inactive, 1 - active, -1 - all
+        """
+```

@@ -19,6 +19,36 @@ positional arguments:
   url         Link to detailed description of the proposal
 ```
 
+Example:
+```
+$ steempy createproposal "dariusz" "treasury" "2019-03-05T00:00:00" "2019-04-01T00:00:00" "16.000 TBD" "STEEMPy Proposal created in steempy 2" "http://url.html"
+Passphrase: 
+Current chain ID: 18dcf0a285365fc58b71f18b3d3fec954aa0c141c44e4e5cb4cf777b9eab274e
+{
+    "ref_block_num": 3669,
+    "ref_block_prefix": 2452470458,
+    "expiration": "2019-03-04T19:37:14",
+    "operations": [
+        [
+            "create_proposal",
+            {
+                "creator": "dariusz",
+                "receiver": "treasury",
+                "start_date": "2019-03-05T00:00:00",
+                "end_date": "2019-04-01T00:00:00",
+                "daily_pay": "16.000 TBD",
+                "subject": "STEEMPy Proposal created in steempy 2",
+                "url": "http://url.html"
+            }
+        ]
+    ],
+    "extensions": [],
+    "signatures": [
+        "1f101f2d224b59e8bc6d57960552a31ef5cbf06bac966970b6cc908d36cc2f37364ac6c216cbd9fc1dda2aa8057aa075648c98b46acad62c46d9995bee53cfb2eb"
+    ]
+}
+```
+
 ### Update proposal votes ###
 Allows for voting for selected proposals.
 ```
@@ -36,6 +66,36 @@ optional arguments:
   -h, --help    show this help message and exit
 ```
 
+Example:
+```
+$ steempy updateproposalvotes dariusz 2 3 true 
+ID: 43, NAME: UpdateProposalVotes
+Passphrase: 
+Current chain ID: 18dcf0a285365fc58b71f18b3d3fec954aa0c141c44e4e5cb4cf777b9eab274e
+{
+    "ref_block_num": 3707,
+    "ref_block_prefix": 233573710,
+    "expiration": "2019-03-04T19:39:09",
+    "operations": [
+        [
+            "update_proposal_votes",
+            {
+                "voter": "dariusz",
+                "proposal_ids": [
+                    2,
+                    3
+                ],
+                "approve": true
+            }
+        ]
+    ],
+    "extensions": [],
+    "signatures": [
+        "1f507ca645e7fd7d58aef2508365a6136321bb17de498d3000cb9f7c1b4f57dd381b636f3f8ec5ceaf8c877f830921dd89662178ea451064a0d61f10e9b9b511be"
+    ]
+}
+```
+
 ### Remove proposal ###
 Allows to remove given proposals by proposal creator.
 ```
@@ -49,6 +109,34 @@ positional arguments:
 
 optional arguments:
   -h, --help      show this help message and exit
+```
+
+Example:
+```
+$ steempy removeproposal "dariusz" 1
+ID: 44, NAME: RemoveProposal
+Passphrase: 
+Current chain ID: 18dcf0a285365fc58b71f18b3d3fec954aa0c141c44e4e5cb4cf777b9eab274e
+{
+    "ref_block_num": 1849,
+    "ref_block_prefix": 2907618307,
+    "expiration": "2019-03-04T18:06:15",
+    "operations": [
+        [
+            "remove_proposal",
+            {
+                "proposal_owner": "dariusz",
+                "proposal_ids": [
+                    1
+                ]
+            }
+        ]
+    ],
+    "extensions": [],
+    "signatures": [
+        "2069c5991ece2075864ead16aa85e7883709164d985f08e056486da110420bbd0b63967bdb1e43c7e49c26e457e2f14bc9d40e65254c515eae1483fef162d9c1ed"
+    ]
+}
 ```
 
 ### Find proposals ###
@@ -76,6 +164,28 @@ optional arguments:
   -h, --help            show this help message and exit
 ```
 
+Example:
+```
+$ steempy findproposals 3
+[
+    {
+        "id": 3,
+        "creator": "dariusz",
+        "receiver": "treasury",
+        "start_date": "2019-03-05T00:00:00",
+        "end_date": "2019-04-01T00:00:00",
+        "daily_pay": {
+            "amount": "16000",
+            "precision": 3,
+            "nai": "@@000000013"
+        },
+        "subject": "STEEMPy Proposal created in steempy",
+        "url": "http://url.html",
+        "total_votes": 0
+    }
+]
+```
+
 ### List proposals ###
 Query for proposals with search criteria.
 ```
@@ -101,6 +211,58 @@ optional arguments:
   -h, --help            show this help message and exit
 ```
 
+Example:
+```
+$ steempy listproposals dariusz by_creator direction_ascending 10 0
+[
+    {
+        "id": 2,
+        "creator": "dariusz",
+        "receiver": "treasury",
+        "start_date": "2019-03-06T00:00:00",
+        "end_date": "2019-04-01T00:00:00",
+        "daily_pay": {
+            "amount": "16000",
+            "precision": 3,
+            "nai": "@@000000013"
+        },
+        "subject": "this is subject",
+        "url": "http://url.html",
+        "total_votes": 0
+    },
+    {
+        "id": 3,
+        "creator": "dariusz",
+        "receiver": "treasury",
+        "start_date": "2019-03-05T00:00:00",
+        "end_date": "2019-04-01T00:00:00",
+        "daily_pay": {
+            "amount": "16000",
+            "precision": 3,
+            "nai": "@@000000013"
+        },
+        "subject": "STEEMPy Proposal created in steempy",
+        "url": "http://url.html",
+        "total_votes": 0
+    },
+    {
+        "id": 4,
+        "creator": "dariusz",
+        "receiver": "treasury",
+        "start_date": "2019-03-05T00:00:00",
+        "end_date": "2019-04-01T00:00:00",
+        "daily_pay": {
+            "amount": "16000",
+            "precision": 3,
+            "nai": "@@000000013"
+        },
+        "subject": "STEEMPy Proposal created in steempy 2",
+        "url": "http://url.html",
+        "total_votes": 0
+    }
+]
+```
+
 ### List voter proposals ###
 Query for proposals voted by given voter.
 ```
@@ -124,6 +286,43 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
+```
+
+Example:
+```
+$ steempy listvoterproposals dariusz by_creator direction_ascending 10 0
+[
+    {
+        "id": 2,
+        "creator": "dariusz",
+        "receiver": "treasury",
+        "start_date": "2019-03-06T00:00:00",
+        "end_date": "2019-04-01T00:00:00",
+        "daily_pay": {
+            "amount": "16000",
+            "precision": 3,
+            "nai": "@@000000013"
+        },
+        "subject": "this is subject",
+        "url": "http://url.html",
+        "total_votes": 0
+    },
+    {
+        "id": 3,
+        "creator": "dariusz",
+        "receiver": "treasury",
+        "start_date": "2019-03-05T00:00:00",
+        "end_date": "2019-04-01T00:00:00",
+        "daily_pay": {
+            "amount": "16000",
+            "precision": 3,
+            "nai": "@@000000013"
+        },
+        "subject": "STEEMPy Proposal created in steempy",
+        "url": "http://url.html",
+        "total_votes": 0
+    }
+]
 ```
 
 ## Usage in python scripts ##

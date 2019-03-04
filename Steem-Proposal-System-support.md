@@ -23,7 +23,6 @@ Example:
 ```
 $ steempy createproposal "dariusz" "treasury" "2019-03-05T00:00:00" "2019-04-01T00:00:00" "16.000 TBD" "STEEMPy Proposal created in steempy 2" "http://url.html"
 Passphrase: 
-Current chain ID: 18dcf0a285365fc58b71f18b3d3fec954aa0c141c44e4e5cb4cf777b9eab274e
 {
     "ref_block_num": 3669,
     "ref_block_prefix": 2452470458,
@@ -69,9 +68,7 @@ optional arguments:
 Example:
 ```
 $ steempy updateproposalvotes dariusz 2 3 true 
-ID: 43, NAME: UpdateProposalVotes
 Passphrase: 
-Current chain ID: 18dcf0a285365fc58b71f18b3d3fec954aa0c141c44e4e5cb4cf777b9eab274e
 {
     "ref_block_num": 3707,
     "ref_block_prefix": 233573710,
@@ -114,9 +111,7 @@ optional arguments:
 Example:
 ```
 $ steempy removeproposal "dariusz" 1
-ID: 44, NAME: RemoveProposal
 Passphrase: 
-Current chain ID: 18dcf0a285365fc58b71f18b3d3fec954aa0c141c44e4e5cb4cf777b9eab274e
 {
     "ref_block_num": 1849,
     "ref_block_prefix": 2907618307,

@@ -137,26 +137,14 @@ Passphrase:
 ### Find proposals ###
 Find proposals with given ids.
 ```
-steempy listproposals -h
-usage: steempy listproposals [-h]
-                             start
-                             {by_creator,by_start_date,by_end_date,by_number_of_votes}
-                             {direction_ascending,direction_descending} limit
-                             {0,1,-1}
+steempy findproposals -h
+usage: steempy findproposals [-h] [proposal_ids [proposal_ids ...]]
 
 positional arguments:
-  start                 Starting value for search
-  {by_creator,by_start_date,by_end_date,by_number_of_votes}
-                        Results will be ordered by this field
-  {direction_ascending,direction_descending}
-                        Results will be ordered ascending or descending
-  limit                 Limit resut of the query to number defined in this
-                        parameter
-  {0,1,-1}              List only results with given active state (0 -
-                        inactive, 1 - active, -1 - all)
+  proposal_ids  List of proposal ids to find
 
 optional arguments:
-  -h, --help            show this help message and exit
+  -h, --help    show this help message and exit
 ```
 
 Example:

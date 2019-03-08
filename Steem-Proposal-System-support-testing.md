@@ -4,6 +4,10 @@ These test have to be run in sequence. In order to run those tests one have to c
 
 `py.test-3 -m "serial"`
 
+One can call `test_proposals.py` directly by using:
+
+`pytest-3 tests/steem/test_proposals.py -vv`
+
 Original tests can be executed with:
 
 `py.test-3 -m "not serial"`

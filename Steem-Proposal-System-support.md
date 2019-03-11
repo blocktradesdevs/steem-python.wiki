@@ -16,12 +16,12 @@ positional arguments:
   end_date    End date of proposal
   daily_pay   Daily pay for proposal
   subject     Subject of the proposal
-  url         permlink-identifier of the detailed description of the proposal
+  url         permalink-identifier of the detailed description of the proposal
 ```
 
 Example:
 ```
-$ steempy createproposal "dariusz" "treasury" "2019-03-05T00:00:00" "2019-04-01T00:00:00" "16.000 TBD" "STEEMPy Proposal created in steempy 2" "mypermlink"
+$ steempy createproposal "dariusz" "treasury" "2019-03-05T00:00:00" "2019-04-01T00:00:00" "16.000 TBD" "STEEMPy Proposal created in steempy 2" "mypermalink"
 Passphrase: 
 {
     "ref_block_num": 3669,
@@ -37,7 +37,7 @@ Passphrase:
                 "end_date": "2019-04-01T00:00:00",
                 "daily_pay": "16.000 TBD",
                 "subject": "STEEMPy Proposal created in steempy 2",
-                "url": "mypermlink"
+                "url": "mypermalink"
             }
         ]
     ],
@@ -210,7 +210,7 @@ $ steempy listproposals dariusz by_creator direction_ascending 10 0
             "nai": "@@000000013"
         },
         "subject": "this is subject",
-        "url": "mypermlink",
+        "url": "mypermalink",
         "total_votes": 0
     },
     {
@@ -225,7 +225,7 @@ $ steempy listproposals dariusz by_creator direction_ascending 10 0
             "nai": "@@000000013"
         },
         "subject": "STEEMPy Proposal created in steempy",
-        "url": "mypermlink",
+        "url": "mypermalink",
         "total_votes": 0
     },
     {
@@ -240,7 +240,7 @@ $ steempy listproposals dariusz by_creator direction_ascending 10 0
             "nai": "@@000000013"
         },
         "subject": "STEEMPy Proposal created in steempy 2",
-        "url": "mypermlink",
+        "url": "mypermalink",
         "total_votes": 0
     }
 ]
@@ -287,7 +287,7 @@ $ steempy listvoterproposals dariusz by_creator direction_ascending 10 0
             "nai": "@@000000013"
         },
         "subject": "this is subject",
-        "url": "mypermlink",
+        "url": "mypermalink",
         "total_votes": 0
     },
     {
@@ -302,7 +302,7 @@ $ steempy listvoterproposals dariusz by_creator direction_ascending 10 0
             "nai": "@@000000013"
         },
         "subject": "STEEMPy Proposal created in steempy",
-        "url": "mypermlink",
+        "url": "mypermalink",
         "total_votes": 0
     }
 ]
@@ -319,7 +319,7 @@ $ steempy listvoterproposals dariusz by_creator direction_ascending 10 0
             :param str end_date: Ending date for the proposal
             :param str daily_pay: Amount of assets to be paid daily
             :param str subject: Short description of the proposal
-            :param str url: perm-link to the long description of the proposal
+            :param str url: perma-link to the long description of the proposal
         """
 ```
 

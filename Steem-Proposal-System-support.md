@@ -177,7 +177,7 @@ usage: steempy listproposals [-h]
                              start
                              {by_creator,by_start_date,by_end_date,by_number_of_votes}
                              {direction_ascending,direction_descending} limit
-                             {0,1,-1}
+                             {inactive, active, all} 
 
 positional arguments:
   start                 Starting value for search
@@ -187,8 +187,8 @@ positional arguments:
                         Results will be ordered ascending or descending
   limit                 Limit resut of the query to number defined in this
                         parameter
-  {0,1,-1}              List only results with given active state (0 -
-                        inactive, 1 - active, -1 - all)
+  {inactive, active, all} 
+                        List only results with given status (inactive, active, all)
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -196,7 +196,7 @@ optional arguments:
 
 Example:
 ```
-$ steempy listproposals dariusz by_creator direction_ascending 10 0
+$ steempy listproposals dariusz by_creator direction_ascending 10 all
 [
     {
         "id": 2,
@@ -254,7 +254,7 @@ usage: steempy listvoterproposals [-h]
                                   voter
                                   {by_creator,by_start_date,by_end_date,by_number_of_votes}
                                   {direction_ascending,direction_descending}
-                                  limit {0,1,-1}
+                                  limit {inactive, active, all} 
 
 positional arguments:
   voter                 Name of the voter account
@@ -264,8 +264,8 @@ positional arguments:
                         Results will be ordered ascending or descending
   limit                 Limit resut of the query to number defined in this
                         parameter
-  {0,1,-1}              List only results with given active state (0 -
-                        inactive, 1 - active, -1 - all)
+  {inactive, active, all} 
+                        List only results with given status (inactive, active, all)
 
 optional arguments:
   -h, --help            show this help message and exit
@@ -273,7 +273,7 @@ optional arguments:
 
 Example:
 ```
-$ steempy listvoterproposals dariusz by_creator direction_ascending 10 0
+$ steempy listvoterproposals dariusz by_creator direction_ascending 10 all
 { 
   "dariusz" : [{
         "id": 2,
@@ -353,7 +353,7 @@ def find_proposals(self, id_set):
 
 ### List proposals ###
 ```python
-def list_proposals(self, start, order_by, order_direction, limit, active):
+def list_proposals(self, start, order_by, order_direction, limit, status):
         """ Query for proposals with search criteria
             :param str start: Starting value for search. This option is coupled
                 with order_by option. If you select by_creator in order_by
@@ -365,14 +365,13 @@ def list_proposals(self, start, order_by, order_direction, limit, active):
                 ascending depending on this option. Allowed:
                 direction_ascending, direction_descending
             :param int limit: Limit results to this value
-            :param int active: Results will be filtered according to the active
-                status. 0 - inactive, 1 - active, -1 - all
+            :param str status: List only results with given state (inactive, active, all)
         """
 ```
 
 ### List voter proposals ###
 ```python
-def list_voter_proposals(self, voter, order_by, order_direction, limit, active):
+def list_voter_proposals(self, voter, order_by, order_direction, limit, status):
         """ Query for proposals voted by given voter
             :param str voter: Voter account name
             :param str order_by: Results will be ordered with respect to given
@@ -382,7 +381,6 @@ def list_voter_proposals(self, voter, order_by, order_direction, limit, active):
                 ascending depending on this option. Allowed:
                 direction_ascending, direction_descending
             :param int limit: Limit results to this value
-            :param int active: Results will be filtered according to the active
-                status. 0 - inactive, 1 - active, -1 - all
+            :param str status: List only results with given state (inactive, active, all)
         """
 ```

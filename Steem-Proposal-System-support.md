@@ -257,7 +257,7 @@ usage: steempy listvoterproposals [-h]
                                   limit {inactive, active, all} 
 
 positional arguments:
-  voter                 Name of the voter account
+  start                 Starting value for search
   {by_creator,by_start_date,by_end_date,by_number_of_votes}
                         Results will be ordered by this field
   {direction_ascending,direction_descending}
@@ -371,9 +371,9 @@ def list_proposals(self, start, order_by, order_direction, limit, status):
 
 ### List voter proposals ###
 ```python
-def list_voter_proposals(self, voter, order_by, order_direction, limit, status):
+def list_voter_proposals(self, start, order_by, order_direction, limit, status):
         """ Query for proposals voted by given voter
-            :param str voter: Voter account name
+            :param str start: Starting value for search.
             :param str order_by: Results will be ordered with respect to given
                 field name. Allowed: by_creator, by_start_date, by_end_date, 
                 by_number_of_votes
